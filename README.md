@@ -19,7 +19,7 @@ We can technically provide more translations directly. But as not everyone will 
 
 But, we provide other translations too. But for that, you need to get the whole translation of the quran at once. These are:
 
-- Trukish
+- Turkish
 - Uzbek
 
 More information [here](https://quranapi.pages.dev/getting-started/get-full-quran-translation)
@@ -59,7 +59,7 @@ npx -y serve@latest out
 One line command:
 
 ```bash
-git clone https://github.com/The-Quran-Project/Quran-API/ --depth 1 && cd Quran-API && npm i --loglevel=error &&  python public/main.py && npm run build && npx -y serve@latest out
+git clone https://github.com/The-Quran-Project/Quran-API/ --depth 1 && cd Quran-API && npm i --loglevel=error &&  python public/scripts/main.py && npm run build && npx -y serve@latest out
 ```
 
 ## How it works
@@ -74,4 +74,4 @@ The data is taken from [Quran.com](https://quran.com).
 
 # Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=The-Quran-Project/Quran-API&type=Date&theme=dark)]([https://star-history.com/#The-Quran-Project/Quran-API&Date&theme=Dark](https://api.star-history.com/svg?repos=The-Quran-Project/Quran-API&type=Date&theme=dark))
+[![Star History Chart](https://api.star-history.com/svg?repos=The-Quran-Project/Quran-API&type=Date&theme=dark)](https://star-history.com/#The-Quran-Project/Quran-API&Date&theme=Dark)

@@ -13,11 +13,16 @@ paths = {
     "/docs": "docs.mdx",
     "/introduction": "introduction.mdx",
     "/getting-started": "getting-started.mdx",
+    "/getting-started/languages": "getting-started/languages.mdx",
     "/getting-started/list-of-chapters": "getting-started/list-of-chapters.mdx",
     "/getting-started/audio-recitation": "getting-started/audio-recitation.mdx",
     "/getting-started/get-a-verse": "getting-started/get-a-verse.mdx",
     "/getting-started/get-a-chapter": "getting-started/get-a-chapter.mdx",
+    "/getting-started/by-juz": "getting-started/by-juz.mdx",
+    "/getting-started/get-tafsir": "getting-started/get-tafsir.mdx",
+    "/getting-started/get-full-quran-translation": "getting-started/get-full-quran-translation.mdx",
     "/getting-started/available-reciters": "getting-started/available-reciters.mdx",
+    "/contact": "contact.mdx",
 }
 
 # Base URL of the website

@@ -7,17 +7,16 @@ import { Callout } from "nextra/components";
 
 ## Request Format
 
-Make a **GET** request to `/<surahNo>/<ayahNo>.json`
+Make a **GET** request to `/api/<surahNo>/<ayahNo>.json`
 
 <Callout type="info">Replace `<surahNo>` with the Surah Number and `<ayahNo>` with the Ayah Number</Callout>
-
-- `arabic1` - Arabic Translation with Tashkeel (diacritics)
-- `arabic2` - Arabic Translation without Tashkeel (diacritics)
-
 
 ## Response
 
 A _JSON_ object containing information about the Ayah.
+
+- `arabic1` - Arabic Translation with Tashkeel (diacritics)
+- `arabic2` - Arabic Translation without Tashkeel (diacritics)
 
 ### Example Response
 

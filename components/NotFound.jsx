@@ -1,9 +1,10 @@
-import { usePathname } from "next/navigation";
+import { useRouter } from "next/router";
 import { NotFoundPage } from "nextra-theme-docs";
 import ApiPage from "./ApiPage";
 
 const NotFound = () => {
-  const pathname = usePathname();
+  const router = useRouter();
+  const pathname = router.asPath.split(/[?#]/)[0];
   if (pathname == "/api" || pathname == "/api/") {
     return <ApiPage />;
   }

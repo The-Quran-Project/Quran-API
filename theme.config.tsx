@@ -1,24 +1,45 @@
 import { useRouter } from "next/router";
 import { DocsThemeConfig } from "nextra-theme-docs";
 
+const SITE_URL = "https://quranapi.pages.dev";
+const SOCIAL_IMAGE = `${SITE_URL}/cover.png`;
+
 const config: DocsThemeConfig = {
   i18n: [{ locale: "en", text: "English" }],
   useNextSeoProps() {
     const { asPath } = useRouter();
+    const cleanPath = asPath.split(/[?#]/)[0].replace(/\/$/, "");
+    const canonical = `${SITE_URL}${cleanPath === "" ? "/" : cleanPath}`;
+    const shared = {
+      canonical,
+      openGraph: {
+        url: canonical,
+        type: "website",
+        images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: "Quran API" }],
+      },
+      twitter: {
+        cardType: "summary_large_image",
+        image: SOCIAL_IMAGE,
+      },
+    };
     if (asPath !== "/") {
       return {
-        titleTemplate: "%s", // Sets the title to just the page name, no suffix
+        titleTemplate: "%s – Quran API",
+        ...shared,
       };
     }
     return {
       title: "Quran API - Quran For Everyone, free and without rate limits",
+      description:
+        "Quran API is a free Quran REST API with no rate limits and no authentication. Get Quran verses, chapters, translations, tafsir and audio recitations in JSON format.",
+      ...shared,
     };
   },
   banner: {
     key: "juz-info",
     dismissible: true,
     text: (
-      <a href="/getting-started/by-juz" className="tracking-wider">
+      <a href="/getting-started/by-juz" title="Quran API Juz info" className="tracking-wider">
         Quran API now provides <b>Juz</b> info.{" "}
         <span className="text-blue-500">See Here →</span>
       </a>
@@ -55,21 +76,49 @@ const config: DocsThemeConfig = {
     text: `© Quran API 2023 - ${new Date().getFullYear()}. All rights reserved`,
   },
   head: function useHead() {
-    const socialCard = "/cover.png";
-
     return (
       <>
         <meta property="og:site_name" content="Quran API" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta httpEquiv="Content-Language" content="en" />
-        <meta name="og:image" content={socialCard} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={socialCard} />
-        <meta name="twitter:site:domain" content="quranapi.pages.dev" />
-        <meta name="twitter:url" content="https://quranapi.pages.dev" />
         <meta name="msapplication-TileColor" content="#000" />
         <meta name="theme-color" content="#000" />
         <meta name="apple-mobile-web-app-title" content="Quran API" />
+        {/* Structured data for rich results */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  url: `${SITE_URL}/`,
+                  name: "Quran API",
+                  description:
+                    "Free Quran API with no rate limit. Get Quran verses, chapters, translations, tafsir and audio recitations in JSON format.",
+                  inLanguage: "en",
+                },
+                {
+                  "@type": "SoftwareApplication",
+                  "@id": `${SITE_URL}/#software`,
+                  name: "Quran API",
+                  applicationCategory: "DeveloperApplication",
+                  operatingSystem: "Any",
+                  url: `${SITE_URL}/`,
+                  description:
+                    "Open-source REST API for the Quran. Provides verses, chapters, translations, tafsir and audio recitations in JSON format with no rate limit.",
+                  offers: {
+                    "@type": "Offer",
+                    price: "0",
+                    priceCurrency: "USD",
+                  },
+                  license: "https://opensource.org/licenses/MIT",
+                },
+              ],
+            }),
+          }}
+        />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link
           rel="icon"
